@@ -298,6 +298,7 @@
         function fetchGitHubRepos() {
             const username = 'bydeng01';
             const includedForks = ['linpde-gp'];
+            const hiddenRepos = ['bydeng01', 'gp_constr', 'probnum', 'bydeng01.github.io'];
             const reposContainer = document.getElementById('github-repos');
             const lastUpdatedElement = document.getElementById('last-updated');
             const maxRepos = 24; // Set maximum number of repositories to display
@@ -314,8 +315,10 @@
                     return response.json();
                 })
                 .then(repos => {
-                    // Exclude forks unless explicitly included
-                    repos = repos.filter(repo => !repo.fork || includedForks.includes(repo.name));
+                    // Exclude hidden repositories and forks unless explicitly included
+                    repos = repos.filter(repo =>
+                        !hiddenRepos.includes(repo.name) && (!repo.fork || includedForks.includes(repo.name))
+                    );
 
                     if (repos.length === 0) {
                         reposContainer.innerHTML = '<p>No repositories found.</p>';
