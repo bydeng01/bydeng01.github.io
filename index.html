@@ -6,7 +6,6 @@
     <meta name="google-site-verification" content="TfT8gKLAC8UrDDT10icCDOqxpze5T7Uoiatysl8e1nc" />
     <title>Boyuan's Homepage</title>
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/animation.css">
     <!-- Font Awesome for social icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -44,121 +43,6 @@
 
         .coursework-toggle.active i {
             transform: rotate(90deg);
-        }
-
-        /* Intro Animation Styles */
-        .intro-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            opacity: 1;
-            transition: opacity 0.8s ease-in-out;
-            pointer-events: auto;
-        }
-
-        .intro-content {
-            color: #fff;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            text-align: center;
-            width: 80%;
-            max-width: 800px;
-        }
-
-        .intro-text {
-            font-size: clamp(2.5rem, 5vw, 4.5rem);
-            font-weight: 200;
-            letter-spacing: -0.03em;
-            line-height: 1.2;
-            margin: 0 auto;
-            opacity: 0;
-            position: relative;
-        }
-
-        .typewriter-container {
-            display: inline-block;
-            position: relative;
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 2px;
-            height: 1em;
-            background-color: rgba(255, 255, 255, 0.8);
-            margin-left: 4px;
-            vertical-align: text-bottom;
-            animation: blink 1s step-end infinite;
-            position: relative;
-            top: 0.1em;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        .hello-text {
-            opacity: 0;
-        }
-
-        .welcome-text {
-            opacity: 0;
-        }
-
-        @keyframes fadeIn {
-            0% { opacity: 0; transform: scale(0.98); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-
-        @keyframes fadeOut {
-            0% { opacity: 1; transform: scale(1); }
-            100% { opacity: 0; transform: scale(1.02); }
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .container {
-            opacity: 0;
-            transition: opacity 1.2s ease-in-out;
-        }
-
-        /* Skip button */
-        .skip-intro-btn {
-            position: absolute;
-            top: 24px;
-            right: 24px;
-            background-color: transparent;
-            color: rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 980px;
-            padding: 8px 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 0.04em;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1100;
-            transition: all 0.25s ease;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            pointer-events: auto;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
-
-        .skip-intro-btn:hover {
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.5);
-            background-color: rgba(255, 255, 255, 0.08);
         }
 
         .main-content > img {
@@ -399,29 +283,7 @@
     </style>
 </head>
 <body>
-    <!-- Intro Animation Overlay -->
-    <div class="intro-overlay" id="introOverlay">
-        <!-- Skip button -->
-        <button id="skipIntroBtn" class="skip-intro-btn" onclick="document.getElementById('introOverlay').style.opacity='0'; setTimeout(function() { document.getElementById('introOverlay').style.display='none'; document.getElementById('mainContent').style.opacity='1'; }, 800);">
-            SKIP &nbsp;&nbsp;&#9658;
-        </button>
-        <div class="intro-content">
-            <div class="intro-text hello-text" id="helloText">
-                <div class="typewriter-container">
-                    <span class="typewriter-text"></span>
-                    <span class="cursor"></span>
-                </div>
-            </div>
-            <div class="intro-text welcome-text" id="welcomeText">
-                <div class="typewriter-container">
-                    <span class="typewriter-text"></span>
-                    <span class="cursor"></span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="container animated-content" id="mainContent">
+    <div class="container" id="mainContent">
         <!-- Left Sidebar -->
         <div class="sidebar">
             <div class="profile">
@@ -459,7 +321,6 @@
                 <a href="pages/publications.html">Publications</a>
                 <a href="pages/projects.html">Projects</a>
                 <a href="pages/media.html">News & Media</a>
-                <a href="pages/blog.html">Blog</a>
             </nav>
 
             <section id="about">
@@ -689,7 +550,5 @@
         })();
     </script>
 
-    <!-- Animation script -->
-    <script src="js/animation.js"></script>
 </body>
 </html>
