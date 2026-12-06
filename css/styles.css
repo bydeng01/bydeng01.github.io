@@ -65,16 +65,6 @@ a:hover {
     letter-spacing: -0.01em;
 }
 
-.hometown {
-    margin: 4px 0;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.9rem;
-}
-
-.hometown .label {
-    font-weight: 600;
-}
-
 .affiliation {
     color: rgba(255, 255, 255, 0.7);
     margin-bottom: 1.5rem;
