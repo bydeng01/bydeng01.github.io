@@ -280,6 +280,19 @@
                 width: auto;
             }
         }
+        .school-logo-link {
+            display: inline-block;
+            line-height: 0;
+            vertical-align: -0.25em;
+        }
+
+        .school-logo {
+            height: 1.3em;
+            width: auto;
+            transition: transform 0.2s ease;
+        }
+
+        .school-logo-link:hover .school-logo { transform: scale(1.15); }
     </style>
 </head>
 <body>
@@ -324,7 +337,7 @@
 
             <section id="about" style="text-wrap: pretty;">
                 <h2>README.md</h2>
-                <p>Ph.D. candidate at Johns Hopkins University, with master's degrees in Applied Mathematics and Statistics (Johns Hopkins) and Computational Mechanics and Scientific Computing (Duke). Research interests:</p>
+                <p>Ph.D. candidate in <strong>Uncertainty Quantification</strong> at Johns Hopkins University&nbsp;<a class="school-logo-link" href="https://www.jhu.edu/" target="_blank" title="Johns Hopkins University"><img class="school-logo" src="https://upload.wikimedia.org/wikipedia/en/0/09/Johns_Hopkins_University%27s_Academic_Seal.svg" alt="Johns Hopkins University"></a>, with master's degrees in <strong>Applied Mathematics and Statistics</strong> (Johns Hopkins) and <strong>Computational Mechanics and Scientific Computing</strong> (Duke&nbsp;<a class="school-logo-link" href="https://www.duke.edu/" target="_blank" title="Duke University"><img class="school-logo" src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Duke_University_Seal.png" alt="Duke University"></a>), and a bachelor's degree in <strong>Civil Engineering</strong> (Southwest Jiaotong&nbsp;<a class="school-logo-link" href="https://www.swjtu.edu.cn/" target="_blank" title="Southwest Jiaotong University"><img class="school-logo" src="https://upload.wikimedia.org/wikipedia/en/7/72/SWJTULogo.png" alt="Southwest Jiaotong University"></a>). Research interests:</p>
                 <ul style="margin: 0.75rem 0 0 1.25rem;">
                     <li><strong>Bayesian machine learning for science</strong>: combining physical laws and domain knowledge with sparse, noisy, <span style="white-space: nowrap;">multi-fidelity</span> data.</li>
                     <li><strong>Uncertainty quantification</strong>: knowing how far to trust any model's predictions, from PDE solvers to deep neural networks.</li>
