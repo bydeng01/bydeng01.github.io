@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="TfT8gKLAC8UrDDT10icCDOqxpze5T7Uoiatysl8e1nc" />
+    <title>Boyuan's Homepage</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .coursework-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .coursework-toggle {
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.2s ease;
+        }
+
+        .coursework-toggle:hover {
+            color: #0071e3;
+        }
+
+        .coursework-toggle::before {
+            content: none;
+        }
+
+        .coursework-toggle i {
+            display: inline-block;
+            margin-right: 6px;
+            transition: transform 0.3s ease;
+            font-size: 0.75em;
+            color: #86868b;
+        }
+
+        .coursework-toggle:hover i {
+            color: #0071e3;
+        }
+
+        .coursework-toggle.active i {
+            transform: rotate(90deg);
+        }
+
+        .main-content > img {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        .details {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #1d1d1f;
+        }
+
+        .coursework-content {
+            font-size: 0.9rem;
+            color: #1d1d1f;
+            padding-top: 0.5rem;
+        }
+
+        .certification-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.25rem;
+            border: 1px solid #e8e8ed;
+            border-radius: 12px;
+            background-color: #fff;
+            align-items: flex-start;
+            transition: box-shadow 0.3s ease;
+            max-width: 480px;
+        }
+
+        .certification-item:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .cert-logo {
+            flex-shrink: 0;
+            width: 56px;
+            height: 56px;
+            background-color: #f5f5f7;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+
+        .cert-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: brightness(0);
+        }
+
+        .cert-content { flex: 1; }
+
+        .cert-title {
+            margin: 0 0 4px 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1d1d1f;
+        }
+
+        .cert-issuer {
+            margin: 0 0 6px 0;
+            font-size: 0.9rem;
+            color: #1d1d1f;
+        }
+
+        .cert-meta {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #86868b;
+            line-height: 1.6;
+        }
+
+        .cert-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 6px 16px;
+            border: 1px solid #d2d2d7;
+            border-radius: 980px;
+            color: #1d1d1f !important;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+
+        .cert-button:hover { background-color: #f5f5f7; }
+        .cert-button i { font-size: 0.75em; }
+
+        /* Education timeline */
+        .edu-timeline {
+            position: relative;
+            margin-top: 1rem;
+            padding-left: 1.75rem;
+        }
+
+        .edu-timeline::before {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 12px;
+            bottom: 12px;
+            width: 2px;
+            background: #e2e2e7;
+        }
+
+        .edu-timeline .education-item {
+            position: relative;
+            margin-bottom: 0;
+            padding: 0 0 1.75rem 0;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+        }
+
+        .edu-timeline .education-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .edu-timeline .education-item:hover {
+            box-shadow: none;
+        }
+
+        .edu-timeline .education-item::before {
+            content: "";
+            position: absolute;
+            left: -27px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #d4a13a;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 1.5px #d4a13a;
+            box-sizing: border-box;
+        }
+
+        /* In-card research timeline */
+        .res-timeline {
+            position: relative;
+            margin-top: 0.75rem;
+            padding-left: 1.5rem;
+        }
+
+        .res-timeline::before {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 12px;
+            bottom: 12px;
+            width: 2px;
+            background: #e2e2e7;
+        }
+
+        /* single-experience card: show only the dot, no connecting line */
+        .res-timeline:has(.res-entry:only-child)::before {
+            display: none;
+        }
+
+        .res-entry {
+            position: relative;
+            padding-bottom: 1.1rem;
+        }
+
+        .res-entry:last-child {
+            padding-bottom: 0;
+        }
+
+        .res-entry::before {
+            content: "";
+            position: absolute;
+            left: -23px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #d4a13a;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 1.5px #d4a13a;
+            box-sizing: border-box;
+        }
+
+        .news-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 1rem 0 0 0;
+        }
+        .news-list li {
+            display: flex;
+            gap: 1rem;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #f5f5f7;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .news-list li:last-child {
+            border-bottom: none;
+        }
+        .news-list .news-date {
+            flex-shrink: 0;
+            width: 80px;
+            color: #86868b;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        .news-list .news-text {
+            color: #1d1d1f;
+        }
+        .news-more {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        .news-more a {
+            color: #0071e3;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        .news-more a:hover {
+            color: #0077ed;
+        }
+        @media (max-width: 576px) {
+            .news-list li {
+                flex-direction: column;
+                gap: 0.15rem;
+            }
+            .news-list .news-date {
+                width: auto;
+            }
+        }
+        .school-logo-link {
+            display: inline-block;
+            line-height: 0;
+            vertical-align: -0.25em;
+        }
+
+        .school-logo {
+            height: 1.3em;
+            width: auto;
+            transition: transform 0.2s ease;
+        }
+
+        .school-logo.round,
+        .edu-logo.round { border-radius: 50%; }
+
+        .edu-logo {
+            height: 1.3em;
+            width: auto;
+            margin-right: 0.45em;
+            vertical-align: -0.28em;
+        }
+
+        .school-logo-link:hover .school-logo { transform: scale(1.15); }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContent">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <div class="profile">
+                <img src="./figures/profile.jpg" alt="Bryan(Boyuan) Deng" class="profile-img">
+                <h1>Bryan(Boyuan) Deng</h1>
+                <p class="affiliation">Johns Hopkins University</p>
+                
+                <!-- Social Links -->
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/boyuandeng1/" target="_blank">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/linkedin.svg" alt="LinkedIn" style="width: 1em; height: 1em; vertical-align: middle; filter: invert(1);">
+                    </a>
+                    <a href="https://scholar.google.com/citations?user=FvFG7_gAAAAJ&amp;hl=en&amp;authuser=1" target="_blank" rel="noopener noreferrer">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/googlescholar.svg" alt="Google Scholar" style="width: 1em; height: 1em; vertical-align: middle; filter: invert(1);">
+                    </a>
+                    <a href="https://www.alphaxiv.org/zh/@boyuan-deng" target="_blank" rel="noopener noreferrer" aria-label="alphaXiv" title="alphaXiv">
+                        <span aria-hidden="true" style="display: inline-block; width: 1em; text-align: center;">α</span>
+                    </a>
+                    <a href="https://github.com/bydeng01" target="_blank">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/github.svg" alt="GitHub" style="width: 1em; height: 1em; vertical-align: middle; filter: invert(1);">
+                    </a>
+                    <a href="https://www.kaggle.com/bryanboyuan" target="_blank">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/kaggle.svg" alt="Kaggle" style="width: 1em; height: 1em; vertical-align: middle; filter: invert(1);">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Add top navigation -->
+            <nav class="top-nav">
+                <a href="/" class="active">Home</a>
+                <a href="pages/publications.html">Publications</a>
+                <a href="pages/projects.html">Projects</a>
+                <a href="pages/media.html">News & Media</a>
+            </nav>
+
+            <section id="about" style="text-wrap: pretty;">
+                <h2>README.md</h2>
+                <p>Ph.D. candidate in <strong>Uncertainty Quantification</strong> at Johns Hopkins University&nbsp;<a class="school-logo-link" href="https://www.jhu.edu/" target="_blank" title="Johns Hopkins University"><img class="school-logo" src="figures/jhu-shield.png" alt="Johns Hopkins University"></a>, with master's degrees in <strong>Applied Mathematics and Statistics</strong> (Johns Hopkins) and <strong>Computational Mechanics and Scientific Computing</strong> (Duke&nbsp;<a class="school-logo-link" href="https://www.duke.edu/" target="_blank" title="Duke University"><img class="school-logo round" src="figures/duke-d.png" alt="Duke University"></a>), and a bachelor's degree in <strong>Civil Engineering</strong> (Southwest Jiaotong&nbsp;<a class="school-logo-link" href="https://www.swjtu.edu.cn/" target="_blank" title="Southwest Jiaotong University"><img class="school-logo" src="https://upload.wikimedia.org/wikipedia/en/7/72/SWJTULogo.png" alt="Southwest Jiaotong University"></a>). Research interests:</p>
+                <ul style="margin: 0.75rem 0 0 1.25rem;">
+                    <li><strong>Bayesian machine learning for science</strong>: combining physical laws and domain knowledge with sparse, noisy, <span style="white-space: nowrap;">multi-fidelity</span> data.</li>
+                    <li><strong>Computational mechanics</strong>: numerical modeling of solids and soft tissue.</li>
+                    <li><strong>Uncertainty quantification</strong>: knowing how far to trust any model's predictions, from PDE solvers to deep neural networks.</li>
+                </ul>
+            </section>
+
+            <section id="latest-news">
+                <h2>Latest News</h2>
+                <ul class="news-list" id="homepageNewsList">
+                    <!-- Populated by js/news.js -->
+                </ul>
+                <p class="news-more">
+                    <a href="pages/media.html#news-archive">View all news →</a>
+                </p>
+            </section>
+
+            <section id="education">
+                <h2>Education</h2>
+                <div class="edu-timeline">
+                <div class="education-item">
+                    <h3><img class="edu-logo" src="figures/jhu-shield.png" alt="">Johns Hopkins University <span class="location">Baltimore, MD, USA</span></h3>
+                    <div class="degree-date">
+                        <p class="degree"><strong>Ph.D. in Uncertainty Quantification</strong></p>
+                        <p class="date">Aug. 2024 - Expected May 2028</p>
+                    </div>
+                    <div class="details">
+                        <p></p>
+                    </div>
+
+                    <div class="degree-date">
+                        <p class="degree"><strong>M.S.E. in Applied Mathematics and Statistics</strong></p>
+                        <p class="date">Aug. 2024 - Dec. 2026</p>
+                    </div>
+                    <div class="details">
+                        <p></p>
+                    </div>
+                    <div class="details">
+                        <span class="coursework-toggle">
+                            <i class="fa-solid fa-angles-right"></i>
+                            <strong>Relevant Coursework</strong>
+                        </span>
+                        <div class="coursework-content">
+                            &nbsp;&nbsp;&nbsp;&nbsp;- AS.110.653 : Stochastic Differential Equations: An Introduction With Applications<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.553.632 : Bayesian Statistics<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.553.635 : Bayesian Statistics for the Physical Sciences<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.553.733 : Nonparametric Bayesian Statistics<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.553.636 : Introduction to Data Science<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.553.688 : Computing for Applied Mathematics<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.553.734 : Generative AI and Agentic Systems for Clinical Data Science and Biopharmaceutical Statistics<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.553.740 : Machine Learning I<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.560.618 : Probabilistic Methods in Civil Engineering and Mechanics<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.530.605 : Mechanics of Solids and Materials<br>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="education-item">
+                    <h3><img class="edu-logo round" src="figures/duke-d.png" alt="">Duke University <span class="location">Durham, NC, USA</span></h3>
+                    <div class="degree-date">
+                        <p class="degree"><strong>M.Eng. in Computational Mechanics and Scientific Computing</strong> [<a href="https://drive.google.com/file/d/1pkSgTB6dUU9HLWUDECIYS9p9NjAZdzrK/view?usp=sharing" target="_blank" style="font-weight: normal; font-size: 0.9em;">Credential</a>]</p>
+                        <p class="date">Aug. 2022 - June 2024</p>
+                    </div>
+                    <p class="details">
+                        • <strong>Honors/Awards:</strong> <br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;- Duke University Civil Engineering Graduate Scholarship<br>
+                        <div class="details">
+                            <span class="coursework-toggle">
+                                <i class="fa-solid fa-angles-right"></i>
+                                <strong>Relevant Coursework</strong>
+                            </span>
+                            <div class="coursework-content">
+                                &nbsp;&nbsp;&nbsp;&nbsp;- <a href="https://math.duke.edu/math-557-syllabus" target="_blank">Math 557 : Introduction to Partial Differential Equations</a>
+                                [Qualifying Eligible (QE) course for the Math PhD]<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;- ECE 551D : Introduction to Programming, Data Structures, and Algorithms in C++<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;- CEE 520 : Continuum Mechanics<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;- CEE 530 / ME 524 : Introduction to the Finite Element Method<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;- CEE 630 / ME 525 : Nonlinear Finite Element Analysis<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;- CEE 628 : Uncertainty Quantification in Computational Science and Engineering<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;- CEE 690 : Advanced Fluid Mechanics<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;- CEE 690 : Chaotic Data-Systems Analysis<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;- MENG 540 : Management of High Tech Industries<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;- MENG 570 : Business Fundamentals for Engineers<br>
+                            </div>
+                        </div>
+                    </p>
+                </div>
+
+                <div class="education-item">
+                    <h3><img class="edu-logo" src="https://upload.wikimedia.org/wikipedia/en/7/72/SWJTULogo.png" alt="">Southwest Jiaotong University <span class="location">Chengdu, China</span></h3>
+                    <div class="degree-date">
+                        <p class="degree"><strong>B.Eng. in Civil Engineering</strong></p>
+                        <p class="date">Sep. 2018 - June 2022</p>
+                    </div>
+                </div>
+                </div>
+            </section>
+
+            <section id="research">
+                <h2>Research Experience</h2>
+                <div class="research-item">
+                    <h3>Johns Hopkins University, CaSE Dept. <span class="location">Baltimore, MD, USA</span></h3>
+                    <div class="position-info res-timeline">
+                      <div class="res-entry">
+                        <div class="degree-date">
+                          <p><strong>Doctoral Research Assistant, Shields Uncertainty Research Group</strong></p>
+                          <p class="date">Aug. 2024 - Present</p>
+                        </div>
+                        <p style="padding-left: 20px;">
+                          - Brain biomechanics modeling with Bayesian machine learning.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                <div class="research-item">
+                    <h3>Duke University, CEE Dept. <span class="location">Durham, NC, USA</span></h3>
+                    <div class="position-info res-timeline">
+                      <div class="res-entry">
+                        <div class="degree-date">
+                          <p><strong>Graduate Research Assistant, Guglielmo Scovazzi Research Group</strong></p>
+                          <p class="date">May 2023 - Apr. 2024</p>
+                        </div>
+                        <p style="padding-left: 20px;">
+                          - Bone scaffold topology optimization with the Shifted Boundary Method.
+                        </p>
+                      </div>
+                      <div class="res-entry">
+                        <div class="degree-date">
+                          <p><strong>Graduate Research Assistant, Laura Dalton Research Group</strong></p>
+                          <p class="date">May 2023 - Feb. 2024</p>
+                        </div>
+                        <p style="padding-left: 20px;">
+                          - Alternative cementitious materials testing and mechanical analysis.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                
+            </section>
+
+            <!-- Licenses & Certifications: hidden for now; delete the comment markers to show it again.
+            <section id="certifications">
+                <h2>Licenses & Certifications</h2>
+                <div class="certification-item">
+                    <div class="cert-logo">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/anthropic.svg" alt="Anthropic">
+                    </div>
+                    <div class="cert-content">
+                        <h3 class="cert-title">Claude Code in Action</h3>
+                        <p class="cert-issuer">Anthropic</p>
+                        <p class="cert-meta">Issued Apr 2026</p>
+                        <p class="cert-meta">Credential ID nm5ixoions45</p>
+                        <a href="https://verify.skilljar.com/c/nm5ixoions45" target="_blank" class="cert-button">
+                            Show credential <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            -->
+
+            <section id="teaching">
+                <h2>Teaching Experience</h2>
+                <div class="research-item">
+                    <h3>Teaching Assistant, Johns Hopkins University, <span class="location">Baltimore, MD, USA</span></h3>
+                    <p style="margin-top: 8px;">EN.560.601 Applied Math for Engineers | Spring 2026</p>
+                </div>
+            </section>
+
+            <section id="service">
+                <h2>Professional Service</h2>
+                <div class="research-item">
+                    <h3>AI4Science Workshop <strong>Reviewer</strong></h3>
+                    <p style="margin-top: 8px;">ICML 2026, NeurIPS (2025, 2026)</p>
+                </div>
+            </section>
+
+            <section id="work">
+                <h2>Work Experience</h2>
+                <div class="work-item">
+                    <h3>Company Name <span class="location">City, State, Country</span></h3>
+                    <div class="position-info">
+                      <div class="degree-date">
+                        <p><strong>Job Title</strong></p>
+                        <p class="date">Month Year - Month Year</p>
+                      </div>
+                      <p style="padding-left: 20px;">
+                        - Description of responsibilities and achievements.
+                      </p>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </div>
+    <script>
+        // Only toggling details within Education
+        document.querySelectorAll(".coursework-toggle").forEach((toggle) => {
+          toggle.addEventListener("click", () => {
+            let content = toggle.nextElementSibling;
+            if (!content || !content.classList.contains("coursework-content")) {
+              content = toggle.closest("div").querySelector(".coursework-content");
+            }
+    
+            toggle.classList.toggle("active");
+    
+            if (toggle.classList.contains("active")) {
+              content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+              content.style.maxHeight = 0;
+            }
+          });
+        });
+      </script>
+    
+    <script src="js/news.js"></script>
+    <script>
+        (function renderHomepageNews() {
+            const list = document.getElementById('homepageNewsList');
+            if (!list || typeof newsItems === 'undefined') return;
+            const latest = newsItems.slice(0, 5);
+            list.innerHTML = latest.map(item => `
+                <li>
+                    <span class="news-date">${item.date}</span>
+                    <span class="news-text">${item.text}</span>
+                </li>
+            `).join('');
+        })();
+    </script>
+
+    <script src="js/pets.js" defer></script>
+</body>
+</html>

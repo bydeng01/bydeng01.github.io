@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publications - Boyuan's Homepage</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://unpkg.com/globe.gl"></script>
+    <style>
+        .flex-row {
+            display: flex;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-divider {
+            width: 1px;
+            background-color: #d2d2d7;
+        }
+
+        .flex-section {
+            flex: 1;
+        }
+
+        .flex-section-small {
+            flex: 1;
+        }
+
+        .flex-section-large {
+            flex: 2;
+        }
+
+        .publication {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .pub-meta {
+            margin-right: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            min-width: 120px;
+        }
+
+        .pub-content {
+            flex: 1;
+        }
+
+        .pub-meta-boxes {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .publication-subsection {
+            margin-bottom: 2rem;
+        }
+
+        .publication-subsection h3 {
+            padding-bottom: 8px;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid #d2d2d7;
+            color: #1d1d1f;
+            font-weight: 600;
+        }
+
+        .journal-publication {
+            text-align: left;
+            margin-bottom: 12px;
+        }
+
+        .journal-publication h3 {
+            margin-bottom: 2px;
+            color: #1d1d1f;
+            border-bottom: none;
+            font-size: 1rem;
+        }
+
+        .journal-publication .authors {
+            margin-top: 0;
+            margin-bottom: 4px;
+            color: #86868b;
+            font-size: 0.9rem;
+        }
+
+        .conference-publication {
+            padding: 1.5rem;
+            border: 1px solid #e8e8ed;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .conference-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 0.75rem;
+            margin-bottom: 0.875rem;
+            font-size: 0.8rem;
+        }
+
+        .conference-venue {
+            color: #0066cc;
+            font-weight: 600;
+        }
+
+        .conference-format {
+            padding: 1px 9px;
+            border-radius: 5px;
+            background: #f5f5f7;
+            color: #616166;
+            font-weight: 500;
+        }
+
+        .conference-content h4 {
+            margin-bottom: 0.625rem;
+            font-size: 1.0625rem;
+            font-weight: 600;
+            line-height: 1.5;
+            letter-spacing: -0.01em;
+        }
+
+        .conference-content .authors {
+            color: #616166;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .conference-content .authors strong {
+            color: #1d1d1f;
+            font-weight: 600;
+        }
+
+        .conference-content .description {
+            margin-top: 0.375rem;
+            color: #616166;
+            font-size: 0.8rem;
+        }
+
+        .conference-publication .publication-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .conference-publication .publication-links a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 36px;
+            padding: 3px 12px;
+            margin: 0;
+            border: 1px solid #d2d2d7;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .conference-publication .publication-links a:hover {
+            background: #f5f5f7;
+            border-color: #0071e3;
+        }
+
+        .conference-publication .publication-links a:focus-visible {
+            outline: 2px solid #0071e3;
+            outline-offset: 3px;
+        }
+
+        .conference-columns {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.25rem;
+        }
+
+        .conference-column {
+            flex: 1;
+        }
+
+        .conference-column h3 {
+            color: #1d1d1f;
+            border-bottom: 1px solid #d2d2d7;
+            padding-bottom: 8px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .conference-column ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .conference-column li {
+            margin-bottom: 8px;
+            padding: 10px 12px;
+            background-color: #f5f5f7;
+            border-radius: 8px;
+            border-left: none;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .conference-column li:hover {
+            background-color: #ebebed;
+        }
+
+        .certificate-link {
+            background-color: #0071e3;
+            color: #fff !important;
+            padding: 2px 10px;
+            border-radius: 980px;
+            margin-left: 8px;
+            font-size: 0.8em;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+
+        .certificate-link:hover {
+            background-color: #0077ed;
+        }
+
+        .presentations-subsection {
+            margin-bottom: 2rem;
+        }
+
+        .presentations-subsection h3 {
+            padding-bottom: 8px;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid #d2d2d7;
+            color: #1d1d1f;
+            font-weight: 600;
+        }
+
+        .presentation-item {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 10px;
+            padding: 8px 0;
+        }
+
+        .presentation-number {
+            min-width: 35px;
+            font-weight: 600;
+            color: #86868b;
+            font-size: 0.9rem;
+        }
+
+        .presentation-details {
+            flex: 1;
+        }
+
+        .presentation-title {
+            font-style: italic;
+        }
+
+        .presentation-links {
+            margin-top: 4px;
+        }
+
+        .presentation-links a {
+            color: #0071e3;
+            text-decoration: none;
+            font-size: 0.9em;
+            margin-right: 8px;
+            transition: color 0.2s ease;
+        }
+
+        .presentation-links a:hover {
+            color: #0077ed;
+        }
+
+        .publication-links a {
+            color: #0071e3;
+            text-decoration: none;
+            font-size: 0.9em;
+            margin-right: 8px;
+            transition: color 0.2s ease;
+        }
+
+        .publication-links a:hover {
+            color: #0077ed;
+        }
+
+        @media (max-width: 1024px) {
+            .flex-row {
+                flex-direction: column;
+            }
+
+            .section-divider {
+                width: 100%;
+                height: 1px;
+            }
+
+            .conference-columns {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .conference-publication {
+                padding: 1.125rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <div class="profile">
+                <img src="../figures/profile.jpg" alt="Bryan(Boyuan) Deng" class="profile-img">
+                <h1>Bryan(Boyuan) Deng</h1>
+                <p class="affiliation">Johns Hopkins University</p>
+
+                <!-- Social Links -->
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/boyuandeng1/" target="_blank">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/linkedin.svg" alt="LinkedIn"
+                            style="width: 1em; height: 1em; vertical-align: middle; filter: invert(1);">
+                    </a>
+                    <a href="https://scholar.google.com/citations?user=FvFG7_gAAAAJ&amp;hl=en&amp;authuser=1" target="_blank" rel="noopener noreferrer">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/googlescholar.svg" alt="Google Scholar"
+                            style="width: 1em; height: 1em; vertical-align: middle; filter: invert(1);">
+                    </a>
+                    <a href="https://www.alphaxiv.org/zh/@boyuan-deng" target="_blank" rel="noopener noreferrer" aria-label="alphaXiv" title="alphaXiv">
+                        <span aria-hidden="true" style="display: inline-block; width: 1em; text-align: center;">α</span>
+                    </a>
+                    <a href="https://github.com/bydeng01" target="_blank">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/github.svg" alt="GitHub"
+                            style="width: 1em; height: 1em; vertical-align: middle; filter: invert(1);">
+                    </a>
+                    <a href="https://www.kaggle.com/bryanboyuan" target="_blank">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v3/icons/kaggle.svg" alt="Kaggle"
+                            style="width: 1em; height: 1em; vertical-align: middle; filter: invert(1);">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <nav class="top-nav">
+                <a href="/">Home</a>
+                <a href="publications.html" class="active">Publications</a>
+                <a href="projects.html">Projects</a>
+                <a href="media.html">News & Media</a>
+            </nav>
+
+            <section id="publications">
+                <h2>Publications</h2>
+                <div class="publication-subsection">
+                    <h3>Preprints &amp; Manuscripts Under Review</h3>
+
+                    <div class="journal-publication">
+                        <h3>When Do Typed Decision Models Work in Transportation? Evidence from Travel Choice and Traffic Signal Control</h3>
+                        <p class="authors">Authors: Hongyang Zhang, <strong>Boyuan Deng</strong>, Siyuan Feng, Kai Chen, Junbo Zhang</p>
+                        <p class="description">arXiv preprint, 2026.</p>
+                        <div class="publication-links">
+                            <a href="https://arxiv.org/abs/2611.22926" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+                            <a href="https://github.com/ZHYXNJD/Decision-Model-for-Trans" target="_blank" rel="noopener noreferrer">[Code]</a>
+                        </div>
+                    </div>
+
+                    <div class="journal-publication">
+                        <h3>Constrained Probabilistic Numerics: Gaussian Process Solvers for Linear PDEs under Linear Inequality Constraints</h3>
+                        <p class="authors">Authors: <strong>Boyuan Deng</strong>, Kshitiz Upadhyay, Michael Shields</p>
+                        <p class="description">arXiv preprint, 2026.</p>
+                        <div class="publication-links">
+                            <a href="https://arxiv.org/abs/2610.13804" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+                            <a href="https://github.com/bydeng01/linpde-gp" target="_blank" rel="noopener noreferrer">[Code]</a>
+                        </div>
+                    </div>
+
+                    <div class="journal-publication">
+                        <h3>Jev for Scientific Decisions: Evaluating Semantic Choices and Their Consequences</h3>
+                        <p class="authors">Authors: <strong>Boyuan Deng</strong>, Shuyi Fan, Hongyang Zhang, Xinhong Xie</p>
+                        <p class="description">arXiv preprint, 2026.</p>
+                        <div class="publication-links">
+                            <a href="https://arxiv.org/abs/2609.24965" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+                            <a href="https://github.com/bydeng01/scientific-decision-eval" target="_blank" rel="noopener noreferrer">[Code]</a>
+                        </div>
+                    </div>
+
+                    <div class="journal-publication">
+                        <h3>Rethinking LLM-Judged Helpfulness as a Pedagogy Signal: A Pre-Registered Audit Across Tutor Models</h3>
+                        <p class="authors">Authors: Shuyi Fan<sup>*</sup>, <strong>Boyuan Deng</strong><sup>*</sup>, Mengyu Xu<sup>*</sup>, Jiale Liu, Hongyang Zhang, Qiaoxin Yang, Chongyang Gao</p>
+                        <p class="description"><sup>*</sup> Equal contribution. arXiv preprint, 2026.</p>
+                        <div class="publication-links">
+                            <a href="https://arxiv.org/abs/2607.28128" target="_blank">[arXiv]</a>
+                            <a href="https://github.com/bydeng01/conv-vs-ped-tutor" target="_blank">[Code]</a>
+                        </div>
+                    </div>
+
+                    <div class="journal-publication">
+                        <h3>Operator-Informed Gaussian Processes for Complex Helmholtz Wavefields: From Synthetic Benchmarks to In Vivo Brain Elastography</h3>
+                        <p class="authors">Authors: <strong>Boyuan Deng</strong>, Kshitiz Upadhyay, Michael Shields</p>
+                        <p class="description">arXiv preprint, 2026.</p>
+                        <div class="publication-links">
+                            <a href="https://arxiv.org/abs/2607.14193" target="_blank">[arXiv]</a>
+                            <a href="https://github.com/bydeng01/linpde-gp" target="_blank">[Code]</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="publication-subsection">
+                    <h3>Peer Reviewed Journal Articles</h3>
+
+                    <div class="journal-publication">
+                        <h3>Title of Journal Article</h3>
+                        <p class="authors">Authors: Name, Co-author 1, Co-author 2</p>
+                        <p class="description">Brief description of the journal article...</p>
+                        <div class="publication-links">
+                            <a href="#" target="_blank">[PDF]</a>
+                            <a href="#" target="_blank">[DOI]</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="publication-subsection">
+                    <h3>Conference Papers & Proceedings</h3>
+
+                    <article class="conference-publication">
+                        <div class="conference-meta">
+                            <span class="conference-venue">NewInML Workshop @ NeurIPS 2026</span>
+                            <span class="conference-format">Poster</span>
+                        </div>
+                        <div class="conference-content">
+                            <h4>Difference-in-Differences on a Censored Rating Scale Can Manufacture an Effect: Evidence from a Pre-Registered LLM-Judge Audit</h4>
+                            <p class="authors">Shuyi Fan<sup>*</sup>, <strong>Boyuan Deng</strong><sup>*</sup>, Mengyu Xu<sup>*</sup>, Xinhong Xie, Chenyang Li, Hongyang Zhang</p>
+                            <p class="description"><sup>*</sup> Equal contribution. Accepted for poster presentation.</p>
+                            <div class="publication-links">
+                                <a href="https://arxiv.org/abs/2608.27309" target="_blank" rel="noopener noreferrer">arXiv</a>
+                                <a href="https://github.com/bydeng01/ability-levels-audit" target="_blank" rel="noopener noreferrer">Code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <section id="conference-travels">
+                <h2>Conference Travels</h2>
+                <div id="globeViz" style="height: 400px;"></div>
+
+                <div class="conference-columns">
+                    <div class="conference-column">
+                        <h3>Academic Conferences</h3>
+                        <ul>
+                            <li><strong><a href="https://www.asce.org/education-and-events/events/meetings/emi-2026" target="_blank">EMI</a> 2026</strong> - Boulder, CO 🇺🇸</li>
+                            <li><strong><a href="https://www.ncs20.com/" target="_blank">NCS 20</a> 2026</strong> - Philadelphia, PA 🇺🇸</li>
+                            <li><strong><a href="https://hemi.jhu.edu/event/hemi-day-2026/" target="_blank">HEMI Day 2026</a> 2026</strong> - Baltimore, MD 🇺🇸</li>
+                            <li><strong><a href="https://www.sandia.gov/machine-and-deep-learning-workshop/"
+                                        target="_blank">SNL ML/DL Workshop</a> 2025</strong> - Washington, DC 🇺🇸</li>
+                            <li><strong><a href="https://icml.cc/" target="_blank">ICML</a> 2025</strong> 🇨🇦</li>
+                        </ul>
+                    </div>
+
+                    <div class="conference-column">
+                        <h3>Industry Conferences</h3>
+                        <ul>
+                            <li><strong><a href="https://www.databricks.com/dataaisummit" target="_blank">Data + AI
+                                        Summit</a> 2025</strong> <a
+                                    href="https://drive.google.com/file/d/1uqeYHfsQN6djxZ84rc3iNDNwgBQLKBmd/view?usp=sharing"
+                                    target="_blank" class="certificate-link">Certificate</a> 🇺🇸</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="presentations">
+                <h2>Lectures & Presentations</h2>
+
+                <div class="presentations-subsection">
+                    <h3>Conference and Seminar Talks (in chronological order)</h3>
+
+                    <div class="presentation-item">
+                        <span class="presentation-number">[1]</span>
+                        <div class="presentation-details">
+                            <span class="presentation-title">"PINN-DGP: Coupling Physics-Informed Neural Networks with Deep Gaussian Processes for Uncertainty-Calibrated Parameter Discovery"</span>,
+                            EMI, University of Colorado Boulder, 2026
+                            <div class="presentation-links">
+                                <a href="https://www.asce.org/-/media/asce-images-and-files/communities/institutes-and-technical-groups/engineering-mechanics/documents/emi-2026-book-of-abstracts.pdf#page=36" target="_blank">[Program]</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="presentation-item">
+                        <span class="presentation-number">[2]</span>
+                        <div class="presentation-details">
+                            <span class="presentation-title">"Physics-Informed Gaussian Processes for Solving the Helmholtz Equation"</span>,
+                            NCS20, University of Pennsylvania, 2026
+                            <div class="presentation-links">
+                                <a href="../files/NCS20_Program.pdf#page=4" target="_blank">[Program]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="presentations-subsection">
+                    <h3>Poster Presentations (in chronological order)</h3>
+
+                    <div class="presentation-item">
+                        <span class="presentation-number">[1]</span>
+                        <div class="presentation-details">
+                            <span class="presentation-title">"Physics-Informed Gaussian Processes for Solving the Helmholtz Equation"</span>,
+                            HEMI Day, Johns Hopkins University, 2026
+                            <div class="presentation-links">
+                                <a href="https://hemi.jhu.edu/wp-content/uploads/2026/01/HEMI-Day-Event-Program-online-final.pdf#page=53" target="_blank">[Program]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Define your conference travel locations
+        const travelLocations = [
+            { lat: 40.0150, lng: -105.2705, label: "Boulder, CO (EMI 2026)" },
+            { lat: 39.9526, lng: -75.1652, label: "Philadelphia, PA (NCS 20)" },
+            { lat: 39.2904, lng: -76.6122, label: "Baltimore, MD (HEMI Day)" },
+            { lat: 38.9072, lng: -77.0369, label: "Washington, DC (SNL ML/DL Workshop)" },
+            { lat: 49.2827, lng: -123.1207, label: "Vancouver, Canada (ICML 2025)" },
+            { lat: 37.7749, lng: -122.4194, label: "San Francisco, CA (Data + AI Summit)" }
+        ];
+
+        // Wait for the DOM to load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize globe
+            const globe = Globe()
+                .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
+                .backgroundImageUrl('https://unpkg.com/three-globe/example/img/night-sky.png')
+                .width(document.getElementById('globeViz').clientWidth)
+                .height(400)
+                .pointsData(travelLocations)
+                .pointLabel('label')
+                .pointRadius(1.0)
+                .pointColor(() => 'rgba(255, 0, 0, 0.8)')
+                .pointAltitude(0)
+                .pointsMerge(true)
+                .onPointHover(point => {
+                    if (point) {
+                        document.body.style.cursor = 'pointer';
+                    } else {
+                        document.body.style.cursor = 'default';
+                    }
+                })(document.getElementById('globeViz'));
+
+            // Add controls
+            globe.controls().autoRotate = true;
+            globe.controls().autoRotateSpeed = 0.5;
+
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                globe.width(document.getElementById('globeViz').clientWidth);
+            });
+        });
+    </script>
+    <script src="../js/pets.js" defer></script>
+</body>
+
+</html>
