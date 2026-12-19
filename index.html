@@ -156,16 +156,18 @@
             background: #e2e2e7;
         }
 
-        .edu-timeline .education-item {
+        .edu-timeline .education-item,
+        .edu-timeline .tl-item {
             position: relative;
             margin-bottom: 0;
-            padding: 0 0 1.75rem 0;
+            padding: 0 0 1.1rem 0;
             background: transparent;
             border: none;
             border-radius: 0;
         }
 
-        .edu-timeline .education-item:last-child {
+        .edu-timeline .education-item:last-child,
+        .edu-timeline .tl-item:last-child {
             padding-bottom: 0;
         }
 
@@ -173,7 +175,8 @@
             box-shadow: none;
         }
 
-        .edu-timeline .education-item::before {
+        .edu-timeline .education-item::before,
+        .edu-timeline .tl-item::before {
             content: "";
             position: absolute;
             left: -27px;
@@ -303,6 +306,47 @@
         }
 
         .school-logo-link:hover .school-logo { transform: scale(1.15); }
+
+        /* Paired sections side by side (Education | Research, Service | Teaching) */
+        .section-pair {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 3rem;
+            align-items: start;
+            margin-bottom: 3rem;
+        }
+        .section-pair > section { margin-bottom: 0; text-wrap: pretty; }
+        .section-pair h3 { font-size: 1.02rem; }
+        .section-pair .location { display: block; font-size: 0.82rem; line-height: 1.5; margin-top: -0.15rem; }
+        .section-pair .degree-date {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0;
+            margin: 0.35rem 0 0;
+        }
+        .section-pair .degree,
+        .section-pair .role-title { font-size: 0.93rem; line-height: 1.5; }
+        .section-pair .date { font-size: 0.82rem; line-height: 1.5; }
+        .section-pair .details { font-size: 0.9rem; line-height: 1.6; margin-top: 0.35rem; }
+        .section-pair .coursework-content { padding-top: 0; font-size: 0.85rem; line-height: 1.55; }
+        .section-pair .coursework-list { list-style: none; margin: 0.3rem 0 0; padding-left: 1.3rem; }
+        .section-pair .coursework-list li { position: relative; }
+        .section-pair .coursework-list li::before {
+            content: "–"; position: absolute; left: -0.85rem; color: #86868b;
+        }
+        /* single-entry timeline: dot only, no connecting line */
+        .edu-timeline:has(> .tl-item:only-child)::before { display: none; }
+        .section-pair .role { margin-top: 0.35rem; }
+        .section-pair .role-group { padding-left: 1rem; margin-top: 0.3rem; }
+        .section-pair .role-group + .role-group { margin-top: 0.75rem; }
+        .section-pair .role-group.flush { padding-left: 0; }
+        .section-pair .group-name .date { margin-left: 0.2em; }
+        .section-pair .group-name { font-size: 0.9rem; font-weight: 500; line-height: 1.5; }
+        .section-pair .role-desc { font-size: 0.9rem; line-height: 1.6; color: #424245; }
+        @media (max-width: 1100px) {
+            .section-pair { grid-template-columns: minmax(0, 1fr); }
+            .section-pair > section + section { margin-top: 3rem; }
+        }
     </style>
 </head>
 <body>
@@ -365,6 +409,7 @@
                 </p>
             </section>
 
+            <div class="section-pair">
             <section id="education">
                 <h2>Education</h2>
                 <div class="edu-timeline">
@@ -374,16 +419,9 @@
                         <p class="degree"><strong>Ph.D. in Uncertainty Quantification</strong></p>
                         <p class="date">Aug. 2024 - Expected May 2028</p>
                     </div>
-                    <div class="details">
-                        <p></p>
-                    </div>
-
                     <div class="degree-date">
                         <p class="degree"><strong>M.S.E. in Applied Mathematics and Statistics</strong></p>
                         <p class="date">Aug. 2024 - Dec. 2026</p>
-                    </div>
-                    <div class="details">
-                        <p></p>
                     </div>
                     <div class="details">
                         <span class="coursework-toggle">
@@ -391,16 +429,18 @@
                             <strong>Relevant Coursework</strong>
                         </span>
                         <div class="coursework-content">
-                            &nbsp;&nbsp;&nbsp;&nbsp;- AS.110.653 : Stochastic Differential Equations: An Introduction With Applications<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.553.632 : Bayesian Statistics<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.553.635 : Bayesian Statistics for the Physical Sciences<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.553.733 : Nonparametric Bayesian Statistics<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.553.636 : Introduction to Data Science<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.553.688 : Computing for Applied Mathematics<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.553.734 : Generative AI and Agentic Systems for Clinical Data Science and Biopharmaceutical Statistics<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.553.740 : Machine Learning I<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.560.618 : Probabilistic Methods in Civil Engineering and Mechanics<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;- EN.530.605 : Mechanics of Solids and Materials<br>
+                            <ul class="coursework-list">
+                                <li>AS.110.653 : Stochastic Differential Equations: An Introduction With Applications</li>
+                                <li>EN.553.632 : Bayesian Statistics</li>
+                                <li>EN.553.635 : Bayesian Statistics for the Physical Sciences</li>
+                                <li>EN.553.733 : Nonparametric Bayesian Statistics</li>
+                                <li>EN.553.636 : Introduction to Data Science</li>
+                                <li>EN.553.688 : Computing for Applied Mathematics</li>
+                                <li>EN.553.734 : Generative AI and Agentic Systems for Clinical Data Science and Biopharmaceutical Statistics</li>
+                                <li>EN.553.740 : Machine Learning I</li>
+                                <li>EN.560.618 : Probabilistic Methods in Civil Engineering and Mechanics</li>
+                                <li>EN.530.605 : Mechanics of Solids and Materials</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -411,29 +451,27 @@
                         <p class="degree"><strong>M.Eng. in Computational Mechanics and Scientific Computing</strong> [<a href="https://drive.google.com/file/d/1pkSgTB6dUU9HLWUDECIYS9p9NjAZdzrK/view?usp=sharing" target="_blank" style="font-weight: normal; font-size: 0.9em;">Credential</a>]</p>
                         <p class="date">Aug. 2022 - June 2024</p>
                     </div>
-                    <p class="details">
-                        • <strong>Honors/Awards:</strong> <br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;- Duke University Civil Engineering Graduate Scholarship<br>
-                        <div class="details">
-                            <span class="coursework-toggle">
-                                <i class="fa-solid fa-angles-right"></i>
-                                <strong>Relevant Coursework</strong>
-                            </span>
-                            <div class="coursework-content">
-                                &nbsp;&nbsp;&nbsp;&nbsp;- <a href="https://math.duke.edu/math-557-syllabus" target="_blank">Math 557 : Introduction to Partial Differential Equations</a>
-                                [Qualifying Eligible (QE) course for the Math PhD]<br>
-                                &nbsp;&nbsp;&nbsp;&nbsp;- ECE 551D : Introduction to Programming, Data Structures, and Algorithms in C++<br>
-                                &nbsp;&nbsp;&nbsp;&nbsp;- CEE 520 : Continuum Mechanics<br>
-                                &nbsp;&nbsp;&nbsp;&nbsp;- CEE 530 / ME 524 : Introduction to the Finite Element Method<br>
-                                &nbsp;&nbsp;&nbsp;&nbsp;- CEE 630 / ME 525 : Nonlinear Finite Element Analysis<br>
-                                &nbsp;&nbsp;&nbsp;&nbsp;- CEE 628 : Uncertainty Quantification in Computational Science and Engineering<br>
-                                &nbsp;&nbsp;&nbsp;&nbsp;- CEE 690 : Advanced Fluid Mechanics<br>
-                                &nbsp;&nbsp;&nbsp;&nbsp;- CEE 690 : Chaotic Data-Systems Analysis<br>
-                                &nbsp;&nbsp;&nbsp;&nbsp;- MENG 540 : Management of High Tech Industries<br>
-                                &nbsp;&nbsp;&nbsp;&nbsp;- MENG 570 : Business Fundamentals for Engineers<br>
-                            </div>
+                    <p class="details"><strong>Honors/Awards:</strong> Duke University Civil Engineering Graduate Scholarship</p>
+                    <div class="details">
+                        <span class="coursework-toggle">
+                            <i class="fa-solid fa-angles-right"></i>
+                            <strong>Relevant Coursework</strong>
+                        </span>
+                        <div class="coursework-content">
+                            <ul class="coursework-list">
+                                <li><a href="https://math.duke.edu/math-557-syllabus" target="_blank">Math 557 : Introduction to Partial Differential Equations</a> [Qualifying Eligible (QE) course for the Math PhD]</li>
+                                <li>ECE 551D : Introduction to Programming, Data Structures, and Algorithms in C++</li>
+                                <li>CEE 520 : Continuum Mechanics</li>
+                                <li>CEE 530 / ME 524 : Introduction to the Finite Element Method</li>
+                                <li>CEE 630 / ME 525 : Nonlinear Finite Element Analysis</li>
+                                <li>CEE 628 : Uncertainty Quantification in Computational Science and Engineering</li>
+                                <li>CEE 690 : Advanced Fluid Mechanics</li>
+                                <li>CEE 690 : Chaotic Data-Systems Analysis</li>
+                                <li>MENG 540 : Management of High Tech Industries</li>
+                                <li>MENG 570 : Business Fundamentals for Engineers</li>
+                            </ul>
                         </div>
-                    </p>
+                    </div>
                 </div>
 
                 <div class="education-item">
@@ -448,46 +486,38 @@
 
             <section id="research">
                 <h2>Research Experience</h2>
-                <div class="research-item">
-                    <h3>Johns Hopkins University, CaSE Dept. <span class="location">Baltimore, MD, USA</span></h3>
-                    <div class="position-info res-timeline">
-                      <div class="res-entry">
-                        <div class="degree-date">
-                          <p><strong>Doctoral Research Assistant, Shields Uncertainty Research Group</strong></p>
-                          <p class="date">Aug. 2024 - Present</p>
+                <div class="edu-timeline">
+                <div class="tl-item">
+                    <h3><img class="edu-logo" src="figures/jhu-shield.png" alt="">Johns Hopkins University, CaSE Dept. <span class="location">Baltimore, MD, USA</span></h3>
+                    <div class="role">
+                        <p class="role-title"><strong>Doctoral Research Assistant</strong></p>
+                        <div class="role-group">
+                            <p class="group-name">Shields Uncertainty Research Group</p>
+                            <p class="date">Aug. 2024 - Present</p>
+                            <p class="role-desc">Brain biomechanics modeling with Bayesian machine learning.</p>
                         </div>
-                        <p style="padding-left: 20px;">
-                          - Brain biomechanics modeling with Bayesian machine learning.
-                        </p>
-                      </div>
                     </div>
-                  </div>
+                </div>
 
-                <div class="research-item">
-                    <h3>Duke University, CEE Dept. <span class="location">Durham, NC, USA</span></h3>
-                    <div class="position-info res-timeline">
-                      <div class="res-entry">
-                        <div class="degree-date">
-                          <p><strong>Graduate Research Assistant, Guglielmo Scovazzi Research Group</strong></p>
-                          <p class="date">May 2023 - Apr. 2024</p>
+                <div class="tl-item">
+                    <h3><img class="edu-logo round" src="figures/duke-d.png" alt="">Duke University, CEE Dept. <span class="location">Durham, NC, USA</span></h3>
+                    <div class="role">
+                        <p class="role-title"><strong>Graduate Research Assistant</strong></p>
+                        <div class="role-group">
+                            <p class="group-name">Guglielmo Scovazzi Research Group</p>
+                            <p class="date">May 2023 - Apr. 2024</p>
+                            <p class="role-desc">Bone scaffold topology optimization with the Shifted Boundary Method.</p>
                         </div>
-                        <p style="padding-left: 20px;">
-                          - Bone scaffold topology optimization with the Shifted Boundary Method.
-                        </p>
-                      </div>
-                      <div class="res-entry">
-                        <div class="degree-date">
-                          <p><strong>Graduate Research Assistant, Laura Dalton Research Group</strong></p>
-                          <p class="date">May 2023 - Feb. 2024</p>
+                        <div class="role-group">
+                            <p class="group-name">Laura Dalton Research Group</p>
+                            <p class="date">May 2023 - Feb. 2024</p>
+                            <p class="role-desc">Alternative cementitious materials testing and mechanical analysis.</p>
                         </div>
-                        <p style="padding-left: 20px;">
-                          - Alternative cementitious materials testing and mechanical analysis.
-                        </p>
-                      </div>
                     </div>
-                  </div>
-                
+                </div>
+                </div>
             </section>
+            </div>
 
             <!-- Licenses & Certifications: hidden for now; delete the comment markers to show it again.
             <section id="certifications">
@@ -509,21 +539,37 @@
             </section>
             -->
 
-            <section id="teaching">
-                <h2>Teaching Experience</h2>
-                <div class="research-item">
-                    <h3>Teaching Assistant, Johns Hopkins University, <span class="location">Baltimore, MD, USA</span></h3>
-                    <p style="margin-top: 8px;">EN.560.601 Applied Math for Engineers | Spring 2026</p>
+            <div class="section-pair">
+            <section id="service">
+                <h2>Professional Service</h2>
+                <div class="edu-timeline">
+                <div class="tl-item">
+                    <h3>AI4Science Workshop</h3>
+                    <div class="role">
+                        <p class="role-title"><strong>Reviewer</strong></p>
+                        <div class="role-group flush">
+                            <p class="group-name">ICML 2026, NeurIPS (2025, 2026)</p>
+                        </div>
+                    </div>
+                </div>
                 </div>
             </section>
 
-            <section id="service">
-                <h2>Professional Service</h2>
-                <div class="research-item">
-                    <h3>AI4Science Workshop <strong>Reviewer</strong></h3>
-                    <p style="margin-top: 8px;">ICML 2026, NeurIPS (2025, 2026)</p>
+            <section id="teaching">
+                <h2>Teaching Experience</h2>
+                <div class="edu-timeline">
+                <div class="tl-item">
+                    <h3><img class="edu-logo" src="figures/jhu-shield.png" alt="">Johns Hopkins University <span class="location">Baltimore, MD, USA</span></h3>
+                    <div class="role">
+                        <p class="role-title"><strong>Teaching Assistant</strong></p>
+                        <div class="role-group flush">
+                            <p class="group-name">EN.560.601 Applied Math for Engineers <span class="date">| Spring 2026</span></p>
+                        </div>
+                    </div>
+                </div>
                 </div>
             </section>
+            </div>
 
             <section id="work">
                 <h2>Work Experience</h2>
