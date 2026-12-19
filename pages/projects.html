@@ -154,19 +154,19 @@
         }
 
         @media (max-width: 1200px) {
-            #github-repos, #other-projects {
+            #github-repos {
                 grid-template-columns: repeat(3, 1fr) !important;
             }
         }
 
         @media (max-width: 992px) {
-            #github-repos, #other-projects {
+            #github-repos {
                 grid-template-columns: repeat(2, 1fr) !important;
             }
         }
 
         @media (max-width: 576px) {
-            #github-repos, #other-projects {
+            #github-repos {
                 grid-template-columns: 1fr !important;
             }
         }
@@ -239,48 +239,6 @@
                     <div class="loading">Loading GitHub repositories...</div>
                 </div>
                 <p id="last-updated" class="last-updated"></p>
-                
-                <h2 style="margin-top: 3rem;">Other Projects</h2>
-                
-                <div id="other-projects" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;">
-                    <!-- Project 1 -->
-                    <div class="github-repo">
-                        <div class="repo-header">
-                            <h3 class="repo-name">Project Title 1</h3>
-                            <span class="repo-visibility">Personal</span>
-                        </div>
-                        <p class="repo-description">
-                            Description of your first project goes here.
-                        </p>
-                        <div class="repo-footer">
-                            <div class="repo-languages-container">
-                                <span><span class="language-dot lang-JavaScript"></span> JavaScript</span>
-                            </div>
-                            <div class="repo-stats">
-                                <span class="repo-stat">Date: YYYY-MM</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 2 -->
-                    <div class="github-repo">
-                        <div class="repo-header">
-                            <h3 class="repo-name">Project Title 2</h3>
-                            <span class="repo-visibility">Personal</span>
-                        </div>
-                        <p class="repo-description">
-                            Description of your second project goes here.
-                        </p>
-                        <div class="repo-footer">
-                            <div class="repo-languages-container">
-                                <span><span class="language-dot lang-Python"></span> Python</span>
-                            </div>
-                            <div class="repo-stats">
-                                <span class="repo-stat">Date: YYYY-MM</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </section>
         </div>
     </div>
