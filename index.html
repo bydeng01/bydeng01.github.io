@@ -318,6 +318,9 @@
         .section-pair > section { margin-bottom: 0; text-wrap: pretty; }
         .section-pair h3 { font-size: 1.02rem; }
         .section-pair .location { display: block; font-size: 0.82rem; line-height: 1.5; margin-top: -0.15rem; }
+        /* Education: location on the same line, right after the school name */
+        #education h3 { text-wrap: wrap; }
+        #education .location { display: inline; white-space: nowrap; margin-top: 0; }
         .section-pair .degree-date {
             flex-direction: column;
             align-items: flex-start;
@@ -488,7 +491,7 @@
                 <h2>Research Experience</h2>
                 <div class="edu-timeline">
                 <div class="tl-item">
-                    <h3><img class="edu-logo" src="figures/jhu-shield.png" alt="">Johns Hopkins University, CaSE Dept. <span class="location">Baltimore, MD, USA</span></h3>
+                    <h3><img class="edu-logo" src="figures/jhu-shield.png" alt="">Johns Hopkins University, CaSE Dept.</h3>
                     <div class="role">
                         <p class="role-title"><strong>Doctoral Research Assistant</strong></p>
                         <div class="role-group">
@@ -500,7 +503,7 @@
                 </div>
 
                 <div class="tl-item">
-                    <h3><img class="edu-logo round" src="figures/duke-d.png" alt="">Duke University, CEE Dept. <span class="location">Durham, NC, USA</span></h3>
+                    <h3><img class="edu-logo round" src="figures/duke-d.png" alt="">Duke University, CEE Dept.</h3>
                     <div class="role">
                         <p class="role-title"><strong>Graduate Research Assistant</strong></p>
                         <div class="role-group">
@@ -559,7 +562,7 @@
                 <h2>Teaching Experience</h2>
                 <div class="edu-timeline">
                 <div class="tl-item">
-                    <h3><img class="edu-logo" src="figures/jhu-shield.png" alt="">Johns Hopkins University <span class="location">Baltimore, MD, USA</span></h3>
+                    <h3><img class="edu-logo" src="figures/jhu-shield.png" alt="">Johns Hopkins University</h3>
                     <div class="role">
                         <p class="role-title"><strong>Teaching Assistant</strong></p>
                         <div class="role-group flush">
