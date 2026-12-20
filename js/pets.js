@@ -1,5 +1,6 @@
 /* Desk pets: cat stickers that sit at the bottom of the window.
-   Drag one anywhere and let go: it falls back down. Click one to see its name. */
+   Drag one anywhere and let go: it falls back down. Click one to see its name.
+   The cats are solid: they bounce off each other. */
 (function () {
     'use strict';
 
@@ -15,6 +16,8 @@
     var GRAVITY = 2600;        // px / s^2
     var BOUNCE = 0.38;         // speed kept after hitting the floor
     var WALL_BOUNCE = 0.5;     // speed kept after hitting a side or the top
+    var PET_BOUNCE = 0.6;      // speed kept when two cats hit each other
+    var BODY = 0.46;           // a cat's body is an ellipse: its radii as a share of the image box
     var FRICTION = 7;          // how fast sliding along the floor dies out
     var MAX_THROW = 2200;      // px / s
     var CLICK_SLOP = 6;        // px of movement that still counts as a click
@@ -97,10 +100,11 @@
                 if (saved || p.resting || p.y > floorOf(p)) {
                     p.y = floorOf(p); p.vx = 0; p.vy = 0; p.resting = true;
                 }
-                draw(p);
             }
         }
         lastW = W;
+        spread();
+        pets.forEach(function (p) { if (!p.held) draw(p); });
     }
 
     function land(p) {
@@ -110,53 +114,160 @@
         p.el.classList.add('is-landing');
     }
 
-    function step(p, dt) {
-        var W = layer.clientWidth;
+    function grounded(p) { return !p.held && p.y >= floorOf(p) - 0.5; }
+
+    function kick(p, vx, vy) {
+        p.vx = clamp(p.vx + vx, -MAX_THROW, MAX_THROW);
+        p.vy = clamp(p.vy + vy, -MAX_THROW, MAX_THROW);
+    }
+
+    // Keep a cat inside the window, and turn it back if it is moving into an edge.
+    function contain(p) {
+        var right = Math.max(0, layer.clientWidth - p.w);
         var floor = floorOf(p);
-        p.vy += GRAVITY * dt;
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-
-        if (p.x < 0) { p.x = 0; p.vx = -p.vx * WALL_BOUNCE; }
-        else if (p.x > W - p.w) { p.x = Math.max(0, W - p.w); p.vx = -p.vx * WALL_BOUNCE; }
-        if (p.y < 0 && p.vy < 0) { p.y = 0; p.vy = -p.vy * WALL_BOUNCE; }
-
+        if (p.x < 0) { p.x = 0; if (p.vx < 0) p.vx = -p.vx * WALL_BOUNCE; }
+        else if (p.x > right) { p.x = right; if (p.vx > 0) p.vx = -p.vx * WALL_BOUNCE; }
+        if (p.y < 0) { p.y = 0; if (p.vy < 0) p.vy = -p.vy * WALL_BOUNCE; }
         if (p.y >= floor) {
             p.y = floor;
             if (p.vy > 260) {
                 if (p.vy > 600) land(p);
                 p.vy = -p.vy * BOUNCE;
-            } else {
+            } else if (p.vy > 0) {
                 p.vy = 0;
-                p.vx *= Math.exp(-FRICTION * dt);
-                if (Math.abs(p.vx) < 8) {
-                    p.vx = 0;
-                    p.resting = true;
-                    writeStore();
-                }
             }
         }
-        draw(p);
+    }
+
+    // A cat standing on the floor slides to a stop, then goes to sleep.
+    function settle(p, dt) {
+        if (!grounded(p) || Math.abs(p.vy) > 30) return;
+        p.vx *= Math.exp(-FRICTION * dt);
+        if (Math.abs(p.vx) < 8) { p.vx = 0; p.vy = 0; p.y = floorOf(p); p.resting = true; }
+    }
+
+    // Two cats touch when their body ellipses overlap. Push them apart along the
+    // line of contact and, if they were closing in, bounce them off each other.
+    // A held cat follows the pointer and does not give way.
+    function collide(a, b) {
+        if ((a.held && b.held) || (a.resting && b.resting)) return false;
+        var rx = BODY * (a.w + b.w), ry = BODY * (a.h + b.h);
+        var dx = b.x + b.w / 2 - a.x - a.w / 2;
+        var dy = b.y + b.h / 2 - a.y - a.h / 2;
+        if (Math.abs(dx) < 6) dx = dx < 0 ? -6 : 6;      // a cat never balances on another
+        var q = dx * dx / (rx * rx) + dy * dy / (ry * ry);
+        if (q >= 1) return false;
+
+        // direction of contact, from a to b, and how deep the bodies overlap along it
+        var nx = dx / (rx * rx), ny = dy / (ry * ry);
+        var len = Math.hypot(nx, ny);
+        nx /= len; ny /= len;
+        var curve = nx * nx / (rx * rx) + ny * ny / (ry * ry);
+        var depth = (Math.sqrt(len * len + curve * (1 - q)) - len) / curve;
+
+        // the bigger cat is heavier and moves less
+        var ia = a.held ? 0 : 1 / (a.w * a.h);
+        var ib = b.held ? 0 : 1 / (b.w * b.h);
+        var push = depth / (ia + ib);
+        a.x -= push * ia * nx; a.y -= push * ia * ny;
+        b.x += push * ib * nx; b.y += push * ib * ny;
+
+        a.resting = false;
+        b.resting = false;
+        var vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+        if (vn >= 0) return true;                        // already moving apart
+
+        // a cat standing on the floor cannot be driven into it, only sideways
+        var ga = ny < 0 && grounded(a), gb = ny > 0 && grounded(b);
+        var ka = ga ? ia * nx * nx : ia, kb = gb ? ib * nx * nx : ib;
+        if (ka + kb === 0) return true;
+        var hit = -(1 + (vn < -120 ? PET_BOUNCE : 0)) * vn / (ka + kb);
+        kick(a, -hit * ia * nx, ga ? 0 : -hit * ia * ny);
+        kick(b, hit * ib * nx, gb ? 0 : hit * ib * ny);
+        if (vn < -600) {
+            if (!a.held) land(a);
+            if (!b.held) land(b);
+        }
+        return true;
+    }
+
+    function collideAll() {
+        var hit = false;
+        for (var i = 0; i < pets.length; i++) {
+            for (var j = i + 1; j < pets.length; j++) {
+                if (collide(pets[i], pets[j])) hit = true;
+            }
+        }
+        return hit;
+    }
+
+    // How far apart the centres of two cats standing on the floor must be.
+    function reach(a, b) {
+        var ry = BODY * (a.h + b.h), dy = (a.h - b.h) / 2;
+        return BODY * (a.w + b.w) * Math.sqrt(1 - dy * dy / (ry * ry)) + 0.01;
+    }
+
+    // Stand sleeping cats side by side where they overlap, without any motion.
+    function spread() {
+        var row = pets.filter(function (p) { return p.resting; }).sort(function (a, b) {
+            return a.x + a.w / 2 - b.x - b.w / 2;
+        });
+        var i, a, b;
+        for (i = 1; i < row.length; i++) {               // left to right: step clear of the neighbour
+            a = row[i - 1]; b = row[i];
+            b.x = Math.max(b.x, a.x + a.w / 2 + reach(a, b) - b.w / 2);
+        }
+        for (i = row.length - 1; i >= 0; i--) {          // right to left: back inside the window
+            a = row[i]; b = row[i + 1];
+            a.x = Math.min(a.x, b ? b.x + b.w / 2 - reach(a, b) - a.w / 2 : layer.clientWidth - a.w);
+            a.x = Math.max(0, a.x);
+        }
     }
 
     function frame(now) {
         var dt = Math.min(0.032, (now - lastFrame) / 1000);
         lastFrame = now;
         var active = false;
+
         pets.forEach(function (p) {
-            if (p.held || p.resting) return;
-            step(p, dt);
+            if (p.held) {
+                if (now - p.movedAt > 90) { p.vx = 0; p.vy = 0; }    // the pointer has stopped
+            } else if (!p.resting) {
+                p.vy += GRAVITY * dt;
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                contain(p);
+            }
+        });
+
+        for (var n = 0; n < 4 && collideAll(); n++) {
+            pets.forEach(function (p) { if (!p.held) contain(p); });
+        }
+
+        pets.forEach(function (p) {
+            if (p.held) { active = true; return; }
+            if (p.resting) return;
+            settle(p, dt);
+            draw(p);
             if (!p.resting) active = true;
         });
-        if (active) requestAnimationFrame(frame); else running = false;
+        if (active) { requestAnimationFrame(frame); return; }
+        running = false;
+        spread();                                        // tidy up any last sliver of overlap
+        pets.forEach(draw);
+        writeStore();
+    }
+
+    function start() {
+        if (running || reducedMotion) return;
+        running = true;
+        lastFrame = performance.now();
+        requestAnimationFrame(frame);
     }
 
     function wake(p) {
         p.resting = false;
-        if (running) return;
-        running = true;
-        lastFrame = performance.now();
-        requestAnimationFrame(frame);
+        start();
     }
 
     function talk(p) {
@@ -171,7 +282,8 @@
         p.el.style.removeProperty('--tilt');
         if (reducedMotion) {
             p.y = floorOf(p); p.vx = 0; p.vy = 0; p.resting = true;
-            draw(p);
+            spread();
+            pets.forEach(function (q) { if (!q.held) draw(q); });
             writeStore();
             return;
         }
@@ -194,10 +306,11 @@
             moved = false;
             grabX = e.clientX - p.x; grabY = e.clientY - p.y;
             startX = lastX = e.clientX; startY = lastY = e.clientY;
-            lastT = performance.now();
+            lastT = p.movedAt = performance.now();
             el.style.zIndex = ++topZ;
             el.classList.add('is-held');
             el.classList.remove('is-landing');
+            start();                                 // so a held cat can push the others
         });
 
         el.addEventListener('pointermove', function (e) {
@@ -207,7 +320,7 @@
             // smoothed pointer speed, so a flick on release throws the cat
             p.vx = 0.6 * ((e.clientX - lastX) / dt) + 0.4 * p.vx;
             p.vy = 0.6 * ((e.clientY - lastY) / dt) + 0.4 * p.vy;
-            lastX = e.clientX; lastY = e.clientY; lastT = now;
+            lastX = e.clientX; lastY = e.clientY; lastT = p.movedAt = now;
 
             if (!moved && Math.hypot(e.clientX - startX, e.clientY - startY) > CLICK_SLOP) {
                 moved = true;
@@ -274,7 +387,7 @@
 
             var p = {
                 el: el, file: cfg.file, size: cfg.size, ratio: cfg.h / cfg.w,
-                x: 0, y: 0, vx: 0, vy: 0, w: 0, h: 0, held: false, resting: true, talkTimer: 0
+                x: 0, y: 0, vx: 0, vy: 0, w: 0, h: 0, held: false, resting: true, movedAt: 0, talkTimer: 0
             };
             pets.push(p);
             attach(p);
