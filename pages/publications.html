@@ -72,6 +72,7 @@
         }
 
         .journal-publication h3 {
+            padding-bottom: 0;
             margin-bottom: 2px;
             color: #1d1d1f;
             border-bottom: none;
@@ -83,6 +84,26 @@
             margin-bottom: 4px;
             color: #86868b;
             font-size: 0.9rem;
+        }
+
+        .more-preprints summary {
+            width: fit-content;
+            color: #616166;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .more-preprints summary:hover {
+            color: #0071e3;
+        }
+
+        .more-preprints summary:focus-visible {
+            outline: 2px solid #0071e3;
+            outline-offset: 3px;
+        }
+
+        .more-preprints .journal-publication {
+            margin-top: 12px;
         }
 
         .conference-publication {
@@ -381,51 +402,6 @@
             <section id="publications">
                 <h2>Publications</h2>
                 <div class="publication-subsection">
-                    <h3>Preprints &amp; Manuscripts Under Review</h3>
-
-                    <div class="journal-publication">
-                        <h3>When Do Typed Decision Models Work in Transportation? Evidence from Travel Choice and Traffic Signal Control</h3>
-                        <p class="authors">Authors: Hongyang Zhang, <strong>Boyuan Deng</strong>, Siyuan Feng, Kai Chen, Junbo Zhang</p>
-                        <div class="publication-links">
-                            <a href="https://arxiv.org/abs/2611.22926" target="_blank" rel="noopener noreferrer">[arXiv]</a>
-                            <a href="https://github.com/ZHYXNJD/Decision-Model-for-Trans" target="_blank" rel="noopener noreferrer">[Code]</a>
-                            <span class="pub-year">&middot; 2026</span>
-                        </div>
-                    </div>
-
-                    <div class="journal-publication">
-                        <h3>Constrained Probabilistic Numerics: Gaussian Process Solvers for Linear PDEs under Linear Inequality Constraints</h3>
-                        <p class="authors">Authors: <strong>Boyuan Deng</strong>, Kshitiz Upadhyay, Michael Shields</p>
-                        <div class="publication-links">
-                            <a href="https://arxiv.org/abs/2610.13804" target="_blank" rel="noopener noreferrer">[arXiv]</a>
-                            <a href="https://github.com/bydeng01/linpde-gp" target="_blank" rel="noopener noreferrer">[Code]</a>
-                            <span class="pub-year">&middot; 2026</span>
-                        </div>
-                    </div>
-
-                    <div class="journal-publication">
-                        <h3>Jev for Scientific Decisions: Evaluating Semantic Choices and Their Consequences</h3>
-                        <p class="authors">Authors: <strong>Boyuan Deng</strong>, Shuyi Fan, Hongyang Zhang, Xinhong Xie</p>
-                        <div class="publication-links">
-                            <a href="https://arxiv.org/abs/2609.24965" target="_blank" rel="noopener noreferrer">[arXiv]</a>
-                            <a href="https://github.com/bydeng01/scientific-decision-eval" target="_blank" rel="noopener noreferrer">[Code]</a>
-                            <span class="pub-year">&middot; 2026</span>
-                        </div>
-                    </div>
-
-                    <div class="journal-publication">
-                        <h3>Rethinking LLM-Judged Helpfulness as a Pedagogy Signal: A Pre-Registered Audit Across Tutor Models</h3>
-                        <p class="authors">Authors: Shuyi Fan<sup>*</sup>, <strong>Boyuan Deng</strong><sup>*</sup>, Mengyu Xu<sup>*</sup>, Jiale Liu, Hongyang Zhang, Qiaoxin Yang, Chongyang Gao</p>
-                        <p class="description"><sup>*</sup> Equal contribution.</p>
-                        <div class="publication-links">
-                            <a href="https://arxiv.org/abs/2607.28128" target="_blank">[arXiv]</a>
-                            <a href="https://github.com/bydeng01/conv-vs-ped-tutor" target="_blank">[Code]</a>
-                            <span class="pub-year">&middot; 2026</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="publication-subsection">
                     <h3>Peer Reviewed Journal Articles</h3>
 
                     <article class="conference-publication journal-article">
@@ -463,7 +439,55 @@
                             </div>
                         </div>
                     </article>
+                </div>
 
+                <div class="publication-subsection">
+                    <h3>Preprints &amp; Manuscripts Under Review</h3>
+
+                    <div class="journal-publication">
+                        <h3>When Do Typed Decision Models Work in Transportation? Evidence from Travel Choice and Traffic Signal Control</h3>
+                        <p class="authors">Authors: Hongyang Zhang, <strong>Boyuan Deng</strong>, Siyuan Feng, Kai Chen, Junbo Zhang</p>
+                        <div class="publication-links">
+                            <a href="https://arxiv.org/abs/2611.22926" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+                            <a href="https://github.com/ZHYXNJD/Decision-Model-for-Trans" target="_blank" rel="noopener noreferrer">[Code]</a>
+                            <span class="pub-year">&middot; 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="journal-publication">
+                        <h3>Constrained Probabilistic Numerics: Gaussian Process Solvers for Linear PDEs under Linear Inequality Constraints</h3>
+                        <p class="authors">Authors: <strong>Boyuan Deng</strong>, Kshitiz Upadhyay, Michael Shields</p>
+                        <div class="publication-links">
+                            <a href="https://arxiv.org/abs/2610.13804" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+                            <a href="https://github.com/bydeng01/linpde-gp" target="_blank" rel="noopener noreferrer">[Code]</a>
+                            <span class="pub-year">&middot; 2026</span>
+                        </div>
+                    </div>
+
+                    <details class="more-preprints">
+                        <summary>Other preprints</summary>
+
+                        <div class="journal-publication">
+                            <h3>Jev for Scientific Decisions: Evaluating Semantic Choices and Their Consequences</h3>
+                            <p class="authors">Authors: <strong>Boyuan Deng</strong>, Shuyi Fan, Hongyang Zhang, Xinhong Xie</p>
+                            <div class="publication-links">
+                                <a href="https://arxiv.org/abs/2609.24965" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+                                <a href="https://github.com/bydeng01/scientific-decision-eval" target="_blank" rel="noopener noreferrer">[Code]</a>
+                                <span class="pub-year">&middot; 2026</span>
+                            </div>
+                        </div>
+
+                        <div class="journal-publication">
+                            <h3>Rethinking LLM-Judged Helpfulness as a Pedagogy Signal: A Pre-Registered Audit Across Tutor Models</h3>
+                            <p class="authors">Authors: Shuyi Fan<sup>*</sup>, <strong>Boyuan Deng</strong><sup>*</sup>, Mengyu Xu<sup>*</sup>, Jiale Liu, Hongyang Zhang, Qiaoxin Yang, Chongyang Gao</p>
+                            <p class="description"><sup>*</sup> Equal contribution.</p>
+                            <div class="publication-links">
+                                <a href="https://arxiv.org/abs/2607.28128" target="_blank">[arXiv]</a>
+                                <a href="https://github.com/bydeng01/conv-vs-ped-tutor" target="_blank">[Code]</a>
+                                <span class="pub-year">&middot; 2026</span>
+                            </div>
+                        </div>
+                    </details>
                 </div>
             </section>
 
