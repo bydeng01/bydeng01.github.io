@@ -8,6 +8,14 @@
 // `linkText` — optional anchor text for the link (defaults to "Learn more")
 const newsItems = [
     {
+        date: "Dec 2026",
+        sortKey: "2026-12",
+        text: "Our paper \"Operator-Informed Gaussian Processes for Complex Helmholtz Wavefields\" was accepted by <em>Computer Methods in Applied Mechanics and Engineering</em>.",
+        detail: "Our paper \"Operator-Informed Gaussian Processes for Complex Helmholtz Wavefields: From Synthetic Benchmarks to In Vivo Brain Elastography\" was accepted by <em>Computer Methods in Applied Mechanics and Engineering</em>.",
+        link: "https://arxiv.org/abs/2607.14193",
+        linkText: "Read on arXiv"
+    },
+    {
         date: "Apr 2026",
         sortKey: "2026-04",
         text: "Won the T-Shirt Design Competition hosted by the APS Division of Statistical and Nonlinear Physics (DSNP).",
