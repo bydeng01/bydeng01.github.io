@@ -114,6 +114,29 @@
             font-weight: 500;
         }
 
+        .conference-venue a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .conference-venue a:hover {
+            text-decoration: underline;
+        }
+
+        .conference-venue a:focus-visible {
+            outline: 2px solid #0071e3;
+            outline-offset: 3px;
+        }
+
+        .journal-status {
+            background: #e8f5ec;
+            color: #1a7431;
+        }
+
+        .journal-year {
+            color: #616166;
+        }
+
         .conference-content h4 {
             margin-bottom: 0.625rem;
             font-size: 1.0625rem;
@@ -405,16 +428,21 @@
                 <div class="publication-subsection">
                     <h3>Peer Reviewed Journal Articles</h3>
 
-                    <div class="journal-publication">
-                        <h3>Operator-Informed Gaussian Processes for Complex Helmholtz Wavefields: From Synthetic Benchmarks to In Vivo Brain Elastography</h3>
-                        <p class="authors">Authors: <strong>Boyuan Deng</strong>, Kshitiz Upadhyay, Michael Shields</p>
-                        <p class="description"><em>Computer Methods in Applied Mechanics and Engineering</em>, accepted</p>
-                        <div class="publication-links">
-                            <a href="https://arxiv.org/abs/2607.14193" target="_blank">[arXiv]</a>
-                            <a href="https://github.com/bydeng01/linpde-gp" target="_blank">[Code]</a>
-                            <span class="pub-year">&middot; 2026</span>
+                    <article class="conference-publication journal-article">
+                        <div class="conference-meta">
+                            <span class="conference-venue"><a href="https://www.sciencedirect.com/journal/computer-methods-in-applied-mechanics-and-engineering" target="_blank" rel="noopener noreferrer">Computer Methods in Applied Mechanics and Engineering</a></span>
+                            <span class="conference-format journal-status">Accepted</span>
+                            <span class="journal-year">2026</span>
                         </div>
-                    </div>
+                        <div class="conference-content">
+                            <h4>Operator-Informed Gaussian Processes for Complex Helmholtz Wavefields: From Synthetic Benchmarks to In Vivo Brain Elastography</h4>
+                            <p class="authors"><strong>Boyuan Deng</strong>, Kshitiz Upadhyay, Michael Shields</p>
+                            <div class="publication-links">
+                                <a href="https://arxiv.org/abs/2607.14193" target="_blank" rel="noopener noreferrer">arXiv</a>
+                                <a href="https://github.com/bydeng01/linpde-gp" target="_blank" rel="noopener noreferrer">Code</a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
 
                 <div class="publication-subsection">
